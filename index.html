@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VMORIS - Tu tienda de fútbol</title>
+  
+  <!-- Estilos Externos -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'DM Sans', sans-serif; }
+    body { background:#0f1f14; color:#fff; line-height:1.6; scroll-behavior:smooth; max-width:1200px; margin:auto; }
+
+    /* HERO */
+    header.hero-wrap {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(0,0,0,0.75) 0%, rgba(15,31,20,0.9) 60%),
+        url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6') center/cover no-repeat;
+      padding: 80px 20px 60px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    header.hero-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-55deg, rgba(50,255,126,0.03) 0px, rgba(50,255,126,0.03) 1px, transparent 1px, transparent 40px);
+      pointer-events: none;
+    }
+
+    header.hero-wrap::after {
+      content: "";
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(50,255,126,0.18), transparent 70%);
+      bottom: -150px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 760px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(50,255,126,0.15);
+      border: 1px solid rgba(50,255,126,0.5);
+      color: #32ff7e;
+      font-size: 0.78em;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-inner h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8em, 8vw, 5.5em);
+      font-weight: 900;
+      line-height: 0.95;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      animation: fadeDown 0.7s ease 0.1s both;
+    }
+
+    .hero-inner h1 span { color: #32ff7e; text-shadow: 0 0 30px rgba(50,255,126,0.6); }
+
+    .hero-sub {
+      font-size: 1.15em;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin: 12px auto 28px;
+      line-height: 1.5;
+      animation: fadeDown 0.7s ease 0.2s both;
+    }
+
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 30px; animation: fadeDown 0.7s ease 0.3s both; }
+
+    .hero-pills span {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.83em;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #32ff7e;
+      color: #0f1f14;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 30px rgba(50,255,126,0.4);
+      animation: fadeDown 0.7s ease 0.4s both;
+    }
+
+    .hero-cta:hover { background: #fff; transform: scale(1.06) translateY(-2px); box-shadow: 0 12px 40px rgba(50,255,126,0.5); }
+
+    .hero-visitas { margin-top: 20px; animation: fadeDown 0.7s ease 0.5s both; }
+
+    .visitas-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(50,255,126,0.1);
+      border: 1px solid rgba(50,255,126,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8em;
+      color: #32ff7e;
+    }
+
+    .visitas-badge .dot { width: 7px; height: 7px; background: #32ff7e; border-radius: 50%; animation: pulso 1.2s infinite; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* NAV / FILTROS */
+    nav { display:flex; justify-content:center; flex-wrap:wrap; margin:20px 0; }
+    nav button { background:#14532d; color:#32ff7e; border:none; margin:5px; padding:10px 20px; cursor:pointer; border-radius:10px; font-weight:bold; transition:all 0.3s ease; }
+    nav button:hover { background:#32ff7e; color:#14532d; transform:scale(1.1); }
+
+    /* BANNER PROMOCIONAL */
+    .banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 40px 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 80px 20px;
+      background: radial-gradient(circle at 20% 30%, rgba(50,255,126,0.25), transparent 40%), linear-gradient(135deg, #0f1f14, #14532d);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    }
+
+    .banner-img { position: absolute; width: 280px; opacity: 0.06; right: 30px; bottom: 20px; filter: grayscale(100%) contrast(120%); z-index: 1; }
+    .banner-text { position: relative; z-index: 2; text-align: center; max-width: 700px; }
+    .banner-text h2 { font-size: 2.6em; margin-bottom: 15px; color: #32ff7e; }
+
+    /* CARRITO ICONO */
+    .carrito-icono {
+      position: fixed; top: 20px; right: 20px; font-size: 28px; cursor: pointer; z-index: 1000;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white; padding: 12px 16px; border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    .carrito-dropdown {
+      position: fixed; top: 70px; right: 20px; width: 300px; max-height: 400px; overflow-y: auto;
+      background: #1f2937; border-radius: 15px; padding: 15px; display: none; z-index: 999;
+    }
+
+    /* CONFIANZA */
+    .confianza {
+      margin: 30px 20px; border-radius: 20px; padding: 36px 24px;
+      background: linear-gradient(135deg, #111a13, #0d1a10);
+      border: 1px solid rgba(50,255,126,0.12);
+    }
+
+    .confianza-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .confianza-item { display: flex; gap: 12px; background: rgba(255,255,255,0.03); border-radius: 14px; padding: 14px; width: 220px; }
+
+    /* PRODUCTOS */
+    #productos { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:25px; padding:20px; }
+    .producto { background: #1f2937; border-radius: 15px; padding: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+    .producto img { width: 100%; height: 200px; object-fit: contain; }
+
+    /* SECTIONS */
+    .info-section { padding: 40px 25px; margin: 30px 20px; border-radius: 20px; background: #111827; }
+    .beneficios-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .beneficio-card { background: #1a1a1a; padding: 15px; width: 190px; text-align: center; border: 1px solid #00ff88; border-radius: 16px; }
+
+    /* N8N CHAT OVERRIDES */
+    :root {
+      --chat--color-primary: #32ff7e;
+      --chat--color-secondary: #0f1f14;
+      --chat--color-background: #0b1a10;
+    }
+
+    footer { background: linear-gradient(90deg, #32ff7e, #14532d); color: #111; text-align: center; padding: 25px; margin-top: 25px; }
+
+    @keyframes pulso { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+    @keyframes flotar { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero-wrap">
+  <div class="hero-inner">
+    <div class="hero-badge">⚽ Temporada 2026 — Envíos a todo Colombia</div>
+    <h1>Equípate como<br><span>un crack</span></h1>
+    <p class="hero-sub">
+      Uniformes, balones, guayos y accesorios con calidad profesional.
+      Paga con Nequi, Daviplata o contraentrega. Sin complicaciones.
+    </p>
+    <div class="hero-pills">
+      <span>✅ Pago seguro</span>
+      <span>🚚 Envío rápido</span>
+      <span>💬 Pedido por WhatsApp</span>
+      <span>🔄 Cambios y devoluciones</span>
+    </div>
+    <a href="#productos-section" class="hero-cta">Ver catálogo →</a>
+    <div class="hero-visitas">
+      <div class="visitas-badge">
+        <span class="dot"></span>
+        <span id="visitas-texto">Cargando...</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav id="filtros"></nav>
+
+<section class="banner">
+  <img src="https://i.imgur.com/nR12DUN.jpeg" alt="Promoción" class="banner-img">
+  <div class="banner-text">
+    <h2>Todo lo que un crack necesita</h2>
+    <p>Ofrecemos una amplia selección de guayos para todo tipo de terreno, balones, uniformes, medias técnicas y accesorios.</p>
+  </div>
+</section>
+
+<div class="carrito-icono" onclick="toggleCarrito()">
+  🛒
+  <span id="notificacion-carrito" class="notificacion"></span>
+</div>
+
+<div id="carrito-dropdown" class="carrito-dropdown">
+  <h3>Tu carrito</h3>
+  <ul id="lista-carrito"></ul>
+  <p class="total">Total: <span id="total">$0</span></p>
+  <div class="acciones-carrito">
+    <button onclick="vaciarCarrito()">Vaciar</button>
+    <button onclick="pagar()">Pagar</button>
+  </div>
+</div>
+
+<div class="confianza">
+  <p class="confianza-titulo">¿Por qué <span>VMORIS</span> es tu mejor opción?</p>
+  <div class="confianza-grid">
+    <div class="confianza-item">
+      <span class="icono">🔒</span>
+      <div><h4>Compra 100% segura</h4><p>Pagas solo cuando recibes.</p></div>
+    </div>
+    <div class="confianza-item">
+      <span class="icono">🚀</span>
+      <div><h4>Envío express</h4><p>Despacho en 24h.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="productos-section">
+  <h2 class="section-title" style="text-align: center; margin: 20px 0;">Catálogo de Productos</h2>
+  <div id="productos"></div>
+</section>
+
+<section class="info-section">
+  <h2>¿Por qué comprar en VMORIS?</h2>
+  <div class="beneficios-grid">
+    <div class="beneficio-card"><span>🚚</span><h3>Envíos</h3><p>A todo el país.</p></div>
+    <div class="beneficio-card"><span>💳</span><h3>Pagos</h3><p>Nequi y Daviplata.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2026 VMORIS - Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  createChat({
+    webhookUrl: 'https://lizetsuarez.app.n8n.cloud/webhook/b567d98b-aabb-4963-b0f8-6b1e8b5f8959/chat'
+  });
+</script>
+
+<script>
+  const productos = [
+    {nombre:"Balón Pro 1 GOLARY", precio:60000, categoria:"Accesorios futbolísticos", imagen:"https://i.imgur.com/ORgclXZ.png", elo:1000},
+    {nombre:"Balón Pro 2", precio:60000, categoria:"Accesorios futbolísticos", imagen:"https://i.imgur.com/PTABqwG.png", elo:1000},
+    {nombre:"Uniforme Blanco", precio:80000, categoria:"Indumentaria deportiva", imagen:"https://i.imgur.com/cuX7ggP.png", elo:1000},
+    {nombre:"Uniforme Negro", precio:80000, categoria:"Indumentaria deportiva", imagen:"https://i.imgur.com/5t673Up.png", elo:1000},
+    {nombre:"Uniforme Azul", precio:80000, categoria:"Indumentaria deportiva", imagen:"https://i.imgur.com/4jsmZ7c.png", elo:1000},
+    {nombre:"Medias Azules", precio:20000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/RR9BGml.png", elo:1000},
+    {nombre:"Medias Blanco con azul", precio:20000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/YLbSJr2.png", elo:1000},
+    {nombre:"Medias Blanco con negro", precio:20000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/DPntDhJ.png", elo:1000},
+    {nombre:"Medias Negras", precio:20000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/X3GThbL.png", elo:1000},
+    {nombre:"Medias Grises", precio:20000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/GatOr9t.png", elo:1000},
+    {nombre:"Chaqueta Azul", precio:120000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/4rMWBBu.png", elo:1000},
+    {nombre:"Chaqueta Verde", precio:120000, categoria:"Ropa deportiva", imagen:"https://i.imgur.com/mqbaZdI.png", elo:1000},
+    {nombre:"Tenis", precio:150000, categoria:"Accesorios futbolísticos", imagen:"https://i.imgur.com/sM9J8CL.png", elo:1000},
+    {nombre:"Tenis 2", precio:150000, categoria:"Accesorios futbolísticos", imagen:"https://i.imgur.com/ESBuxg6.png", elo:1000},
+    {nombre:"Tenis 3", precio:150000, categoria:"Accesorios futbolísticos", imagen:"https://i.imgur.com/Fj59516.png", elo:1000}
+  ];
+
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  function formatear(precio){
+    return precio.toLocaleString("es-CO");
+  }
+
+  function mostrarProductos(lista){
+    const cont = document.getElementById("productos");
+    cont.innerHTML = "";
+    lista.forEach((p, index) => {
+      const div = document.createElement("div");
+      div.className = "producto";
+      div.innerHTML = `
+        <img src="${p.imagen}" alt="${p.nombre}">
+        <h3>${p.nombre}</h3>
+        <p>$${formatear(p.precio)}</p>
+        <button onclick="agregarAlCarrito(${index})">Agregar al Carrito</button>
+      `;
+      cont.appendChild(div);
+    });
+  }
+
+  function toggleCarrito() {
+    const dropdown = document.getElementById("carrito-dropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  // Simulación de carga inicial
+  window.onload = () => {
+    mostrarProductos(productos);
+    document.getElementById("visitas-texto").innerText = "¡15 personas viendo ahora!";
+  };
+
+  // Funciones básicas para que no den error
+  window.agregarAlCarrito = (index) => {
+    carrito.push(productos[index]);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Producto agregado: " + productos[index].nombre);
+  };
+
+  window.vaciarCarrito = () => {
+    carrito = [];
+    localStorage.removeItem("carrito");
+    alert("Carrito vaciado");
+  };
+
+  window.pagar = () => {
+    alert("Redirigiendo a pago...");
+  };
+</script>
+
+</body>
+</html>
